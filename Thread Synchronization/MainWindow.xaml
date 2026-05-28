@@ -1,0 +1,67 @@
+<Window x:Class="Thread_Synchronization.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Аналіз текстових файлів" Height="500" Width="850">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBox x:Name="DirectoryTextBox"
+                     Height="32"
+                     VerticalContentAlignment="Center"
+                     IsReadOnly="True"/>
+            <Button Grid.Column="1"
+                    Width="120"
+                    Margin="8,0,0,0"
+                    Content="Обрати"
+                    Click="SelectDirectoryButton_Click"/>
+            <Button Grid.Column="2"
+                    Width="120"
+                    Margin="8,0,0,0"
+                    Content="Аналіз"
+                    Click="AnalyzeButton_Click"/>
+        </Grid>
+
+        <TextBlock x:Name="StatusTextBlock"
+                   Grid.Row="1"
+                   Margin="0,10,0,10"
+                   Text="Оберіть директорію з .txt файлами."/>
+
+        <DataGrid x:Name="FilesDataGrid"
+                  Grid.Row="2"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Файл" Binding="{Binding FileName}" Width="*"/>
+                <DataGridTextColumn Header="Слова" Binding="{Binding Words}" Width="100"/>
+                <DataGridTextColumn Header="Рядки" Binding="{Binding Lines}" Width="100"/>
+                <DataGridTextColumn Header="Розділові знаки" Binding="{Binding Punctuation}" Width="150"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Border Grid.Row="3" BorderBrush="#DDDDDD" BorderThickness="1" Padding="12" Margin="0,12,0,0">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Загалом: " FontWeight="Bold"/>
+                <TextBlock x:Name="TotalWordsTextBlock" Text="слів 0"/>
+                <TextBlock Text=", "/>
+                <TextBlock x:Name="TotalLinesTextBlock" Text="рядків 0"/>
+                <TextBlock Text=", "/>
+                <TextBlock x:Name="TotalPunctuationTextBlock" Text="розділових знаків 0"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
